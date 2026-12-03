@@ -88,6 +88,15 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://juliana-loginova.ru/ya-v-praime.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://juliana-loginova.ru/photos/optimized/white-portrait-640.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://juliana-loginova.ru/marketing-support.html</loc>
     <lastmod>2026-06-24</lastmod>
     <changefreq>monthly</changefreq>

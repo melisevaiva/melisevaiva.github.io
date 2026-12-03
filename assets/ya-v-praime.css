@@ -1,0 +1,267 @@
+/* «Я в прайме». Режим брендбука Consumer Emotion (§8.3): Cream ~50%, Gold ~25%, Concrete ~20%, Red Silk ≤5% только на кнопках.
+   Работает поверх /assets/seo-pages.css (навигация, подвал, базовая типографика). Стили Check-up не подключаются:
+   страница не должна повторять его композицию.
+   Срез: мягкий на фото, острый только на финальной кнопке (§11). Скругление 20px на карточках (§11.3). */
+
+:root{--sand:#ebd9c4;--sand-line:rgba(26,26,26,.14);--gold-deep:#8a5a2b}
+.yp-nb{white-space:nowrap}
+.yp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+h1,h2,h3{font-weight:700}
+.label{color:var(--grey);letter-spacing:.14em}
+.label::before{color:var(--gold-deep)}
+
+/* Секции и ритм */
+.yp-sec{padding:clamp(4rem,2.6rem + 5vw,7.5rem) 0;scroll-margin-top:4.5rem}
+.yp-sec--sand{background:var(--sand)}
+.yp-sec--dark{background:var(--dark);color:var(--cream)}
+.yp-sec--dark .label{color:rgba(245,240,230,.7)}
+.yp-sec--dark .label::before{color:var(--gold)}
+.yp-head{margin-bottom:clamp(2rem,1.4rem + 2vw,3.5rem)}
+.yp-head h2{max-width:20ch;margin-bottom:0}
+.yp-head p:not(.label){margin-top:1rem;max-width:40rem;color:var(--grey);font-size:var(--text-lg)}
+
+/* Кнопки: красная главная, остальные контурные */
+.yp-cta{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:3.4rem;padding:1em 2em;background:var(--red);color:var(--cream);font-family:'Unbounded',sans-serif;font-weight:700;font-size:var(--text-sm);line-height:1.25;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;text-align:center;border-radius:4px;transition:background .2s,transform .15s}
+.yp-cta::after{content:'→';font-family:'Fragment Mono',monospace;font-weight:400}
+.yp-cta:hover{background:var(--red-hover);transform:translateY(-1px)}
+.yp-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yp-cta--ghost{background:transparent;color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+.yp-cta--ghost:hover{background:var(--dark);color:var(--cream)}
+.yp-cta--sharp{border-radius:0;padding-right:2.6em;clip-path:polygon(0 0,100% 0,100% 82%,88% 100%,0 100%)}
+.yp-cta--sharp:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
+.yp-link{display:inline-flex;align-items:center;min-height:44px;color:var(--dark);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.3em}
+.yp-link::after{content:'\00a0→'}
+.yp-link:hover{text-decoration-color:var(--red)}
+
+/* 1. Первый экран. Телефон: фото во всю ширину, заголовок поверх затемнения снизу.
+   Десктоп: фото на всю высоту у правого края, растворяется в креме под текстом. */
+.yp-hero{position:relative;overflow:hidden;background:var(--cream)}
+.yp-hero__in{width:90%;max-width:72rem;margin-inline:auto;display:grid;gap:2.5rem;padding:clamp(2rem,1.5rem + 2vw,4rem) 0 clamp(3rem,2rem + 3vw,5rem)}
+.yp-hero h1{font-family:'Unbounded',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(1.9rem,1.1rem + 3.4vw,3.4rem);line-height:1.06;max-width:15ch;margin:.6rem 0 1.2rem}
+.yp-hero h1 mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 var(--gold)}
+.yp-hero__body .lead{font-weight:400;color:#37373d;max-width:34rem;margin-bottom:1.6rem}
+@media (max-width:959px){.yp-hero__body .lead{font-size:var(--text-base);margin-bottom:1.2rem}}
+.yp-hero__price{margin-top:1rem;font-family:'Fragment Mono',monospace;font-size:var(--text-xs);color:var(--grey)}
+.yp-hero__by{margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--sand-line);font-size:var(--text-sm);color:var(--grey);max-width:32rem}
+.yp-hero__by a{color:var(--dark);text-decoration-color:var(--gold);text-underline-offset:.2em;white-space:nowrap}
+@media (max-width:420px){.yp-hero .yp-cta{width:100%}}
+/* сцена: телефон + карточка шапки */
+.yp-stage{position:relative;min-height:27rem;max-width:30rem;width:100%;margin-inline:auto}
+.yp-stage::before{content:'';position:absolute;inset:8% 4% 4% 14%;background:var(--sand);border-radius:28px}
+.yp-stage__phone{position:absolute;right:4%;top:0;width:13rem;transform:rotate(3deg)}
+.yp-stage__phone img{aspect-ratio:600/1154}
+.yp-bio{position:absolute;left:0;bottom:1.5rem;width:min(17rem,64%);margin:0;background:#fffaf2;border-radius:18px;padding:1rem 1.1rem 1.15rem;box-shadow:0 18px 40px rgba(26,26,26,.16);transform:rotate(-2deg);display:grid;gap:.6rem}
+.yp-bio__tag{justify-self:start;padding:.25em .7em;border-radius:999px;background:var(--gold);color:var(--dark);font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.04em}
+.yp-bio__top{display:flex;align-items:center;gap:.65rem}
+.yp-bio__ava{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:var(--cream);font-family:'Unbounded',sans-serif;font-weight:700;font-size:.9rem;box-shadow:0 0 0 2px #fffaf2,0 0 0 4px var(--red)}
+.yp-bio__top p{display:grid;line-height:1.2}
+.yp-bio__top b{font-size:var(--text-sm);font-weight:500}
+.yp-bio__top small{font-size:var(--text-xs);color:var(--grey)}
+.yp-bio__old,.yp-bio__new{display:grid;gap:.15rem;font-size:var(--text-sm);line-height:1.35}
+.yp-bio__old{color:var(--grey)}.yp-bio__old s{text-decoration-color:rgba(200,55,45,.7)}
+.yp-bio__new{font-weight:500;color:var(--dark)}
+.yp-bio__old span,.yp-bio__new span{font-family:'Fragment Mono',monospace;font-weight:400;font-size:var(--text-xs);letter-spacing:.06em;color:var(--grey);text-decoration:none;display:block}
+.yp-stage__chip{position:absolute;padding:.45em .9em;border-radius:999px;background:var(--dark);color:var(--cream);font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.04em;white-space:nowrap;box-shadow:0 10px 24px rgba(26,26,26,.18)}
+.yp-stage__chip--a{left:2%;top:12%}
+.yp-stage__chip--b{right:0;bottom:0;background:var(--red)}
+@media (max-width:360px){.yp-stage{min-height:24rem}.yp-stage__phone{width:11rem}.yp-bio{width:72%}}
+@media (min-width:960px){
+  .yp-hero{min-height:min(88vh,52rem);display:flex;align-items:center}
+  .yp-hero__in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;column-gap:clamp(2rem,4vw,5rem)}
+  .yp-stage{min-height:34rem;max-width:none}
+  .yp-stage__phone{width:17rem;right:6%}
+  .yp-bio{width:19rem;bottom:3rem}
+}
+
+/* 2. Что такое: определение + факты */
+.yp-def{display:grid;gap:clamp(2rem,1.5rem + 2vw,3.5rem)}
+.yp-def h2{max-width:16ch}
+.yp-def__text h2 + p{font-size:var(--text-xl);line-height:1.45;font-weight:400;color:var(--dark);margin-bottom:1rem;max-width:38rem}
+.yp-def__text p:not(.label){font-size:var(--text-lg);color:#37373d;max-width:38rem;margin-bottom:1rem}
+.yp-facts{border-top:2px solid var(--dark)}
+.yp-facts div{display:grid;gap:.15rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--sand-line)}
+.yp-facts dt{font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+.yp-facts dd{margin:0;min-width:0}
+@media (min-width:880px){.yp-def{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(3rem,6vw,6rem);align-items:start}.yp-facts div{grid-template-columns:8.5rem minmax(0,1fr);align-items:baseline}}
+
+/* 3. Боли: карточки разного веса на песочном фоне */
+.yp-pains{list-style:none;display:grid;gap:1rem}
+.yp-pain{background:var(--cream);border-radius:20px;padding:1.5rem 1.4rem 1.6rem}
+.yp-pain h3{font-size:var(--text-lg);line-height:1.2;max-width:18ch;margin-bottom:.7rem}
+.yp-pain p{color:#37373d}
+.yp-pain .yp-why{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--sand-line);font-size:var(--text-sm);color:var(--grey)}
+@media (min-width:760px){.yp-pains{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}.yp-pain:nth-child(1),.yp-pain:nth-child(4){grid-column:span 3}.yp-pain:nth-child(2),.yp-pain:nth-child(3){grid-column:span 2}.yp-pain:nth-child(1) h3,.yp-pain:nth-child(4) h3{font-size:var(--text-xl)}}
+
+/* 4. Эпизоды */
+.yp-intro{max-width:44rem;margin-bottom:clamp(2rem,1.5rem + 2vw,3rem)}
+.yp-intro p{font-size:var(--text-lg);color:#37373d;margin-bottom:1rem}
+.yp-intro p:first-child{font-size:var(--text-xl);line-height:1.45;font-weight:400;color:var(--dark)}
+.yp-eps{list-style:none;border-top:2px solid var(--dark)}
+.yp-ep{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.3rem 1rem;padding:1.4rem 0;border-bottom:1px solid var(--sand-line)}
+.yp-ep__n{grid-row:span 3;font-family:'Unbounded',sans-serif;font-weight:700;font-size:var(--text-xl);line-height:1;color:var(--dark);padding-top:.1rem}
+.yp-ep__n::after{content:'';display:block;width:1.6rem;height:4px;margin-top:.55rem;background:var(--gold)}
+.yp-ep h3{font-size:var(--text-lg);margin:0}
+.yp-ep__tech{font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.06em;color:var(--gold-deep)}
+.yp-ep p{color:#37373d;max-width:40rem}
+.yp-free{display:inline-block;margin-left:.45rem;padding:.2em .55em;border-radius:999px;background:var(--gold);color:var(--dark);font-family:'Fragment Mono',monospace;font-size:.6em;font-weight:400;letter-spacing:.06em;vertical-align:.25em;text-transform:lowercase}
+.yp-total{margin-top:1.5rem;max-width:44rem;color:var(--grey)}
+@media (min-width:860px){.yp-ep{grid-template-columns:5rem minmax(0,.85fr) minmax(0,1.3fr);column-gap:2rem;align-items:baseline}.yp-ep__n{grid-row:span 2}.yp-ep h3{grid-column:2;grid-row:1 / span 2;align-self:start}.yp-ep__tech{grid-column:3;grid-row:1}.yp-ep p{grid-column:3;grid-row:2}}
+
+/* 5. Внутри игры: настоящие экраны мини-приложения. На телефоне — лента с прокруткой (намеренная карусель). */
+.yp-screens{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(70%,16rem);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:5vw;padding:0 5vw 1rem;margin:0 calc(50% - 50vw);scrollbar-width:thin}
+.yp-screen{scroll-snap-align:start;margin:0}
+.yp-phone{display:block;border-radius:28px;padding:7px;background:var(--dark);box-shadow:0 18px 40px rgba(26,26,26,.18)}
+.yp-phone img{display:block;width:100%;height:auto;aspect-ratio:780/1500;border-radius:22px;background:var(--cream)}
+.yp-screen figcaption{margin-top:.9rem;font-size:var(--text-sm);color:#37373d}
+.yp-screen figcaption b{display:block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.02em;color:var(--dark);margin-bottom:.25rem}
+.yp-shot-note{margin-top:1rem;font-size:var(--text-sm);color:var(--grey)}
+@media (min-width:860px){.yp-screens{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);overflow:visible;padding:0;margin:0}.yp-screen:nth-child(2){margin-top:3rem}}
+
+/* Пример задания эпизода 1 */
+.yp-example{margin-top:clamp(3rem,2rem + 3vw,5rem);display:grid;gap:1.5rem}
+.yp-pair{display:grid;gap:.75rem}
+.yp-card{border-radius:20px;padding:1.2rem 1.25rem 1.35rem;background:var(--cream)}
+.yp-card--after{background:var(--dark);color:var(--cream)}
+.yp-card__label{font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:.5rem}
+.yp-card--after .yp-card__label{color:var(--gold)}
+.yp-card__text{font-weight:500;font-size:var(--text-xl);line-height:1.3}
+.yp-card:not(.yp-card--after) .yp-card__text{color:var(--grey);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.yp-example__note{color:#37373d;max-width:38rem;margin-bottom:1.25rem}
+@media (min-width:860px){.yp-example{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;column-gap:clamp(2.5rem,5vw,5rem)}.yp-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 6. Кто ведёт: единственная тёмная секция внутри страницы */
+.yp-who{display:grid;gap:clamp(2rem,1.5rem + 2vw,3.5rem)}
+.yp-who__photo{display:block;max-width:22rem}
+.yp-who__photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;clip-path:polygon(0 0,100% 0,100% 92%,96% 100%,0 100%)}
+.yp-who h2{max-width:18ch}
+.yp-who p{color:rgba(245,240,230,.82);max-width:40rem;margin-bottom:1rem}
+.yp-who p a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:.2em}
+.yp-stats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.25rem;margin:1.75rem 0;padding-top:1.5rem;border-top:1px solid rgba(245,240,230,.16)}
+.yp-stats strong{display:block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(1.3rem,1rem + 1vw,1.9rem);line-height:1.1;color:var(--cream);margin-bottom:.35rem}
+.yp-stats li:nth-child(2) strong{color:var(--gold)}
+.yp-stats span{display:block;font-size:var(--text-sm);line-height:1.45;color:rgba(245,240,230,.7);overflow-wrap:anywhere}
+.yp-who .yp-link{color:var(--cream)}
+@media (min-width:880px){.yp-who{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:clamp(3rem,6vw,6rem);align-items:start}.yp-who__photo{max-width:none;position:sticky;top:6rem}}
+
+/* 7. Что останется и цена */
+.yp-offer{display:grid;gap:clamp(2rem,1.5rem + 2vw,3.5rem)}
+.yp-plan{list-style:none;margin:1.5rem 0;border-top:1px solid var(--sand-line)}
+.yp-plan li{position:relative;padding:.85rem 0 .85rem 1.9rem;border-bottom:1px solid var(--sand-line)}
+.yp-plan li::before{content:'→';position:absolute;left:0;top:.85rem;font-family:'Fragment Mono',monospace;color:var(--gold-deep)}
+.yp-wink{color:var(--grey);max-width:34rem;font-style:italic}
+.yp-price{background:var(--sand);border-radius:24px;padding:clamp(1.5rem,1.2rem + 1.5vw,2.5rem)}
+.yp-price__sum{display:block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(2.6rem,2rem + 3vw,4.4rem);line-height:1;margin:.5rem 0 1.1rem}
+.yp-price p{color:#37373d;margin-bottom:.9rem}
+.yp-price .yp-cta{width:100%;margin-top:.4rem}
+.yp-layers{list-style:none;margin-top:clamp(2.5rem,2rem + 2vw,4rem);border-top:2px solid var(--dark)}
+.yp-layers li{display:grid;gap:.3rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--sand-line)}
+.yp-layers h3{font-size:var(--text-sm);margin:0}
+.yp-layers p{color:#37373d;max-width:48rem}
+@media (min-width:880px){.yp-offer{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:clamp(3rem,6vw,6rem)}.yp-layers li{grid-template-columns:12rem minmax(0,1fr);align-items:baseline}}
+
+/* 8. Сравнение: таблица на креме, на телефоне карточками без горизонтальной прокрутки */
+.yp-table{width:100%;border-collapse:separate;border-spacing:0;border-top:2px solid var(--dark)}
+.yp-table th,.yp-table td{text-align:left;vertical-align:top;padding:1rem .9rem 1rem 0;border-bottom:1px solid var(--sand-line)}
+.yp-table thead th{font-family:'Fragment Mono',monospace;font-weight:400;font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+.yp-table tbody th{font-family:'Unbounded',sans-serif;font-weight:700;font-size:var(--text-sm);line-height:1.35;text-transform:uppercase;width:18%}
+.yp-table td{color:#37373d;font-size:var(--text-sm)}
+.yp-table td:last-child{white-space:nowrap;font-weight:500;color:var(--dark)}
+.yp-table tr.yp-us th,.yp-table tr.yp-us td{background:var(--cream);color:var(--dark);border-bottom-color:transparent}
+.yp-table tr.yp-us th{padding-left:1rem;border-radius:16px 0 0 16px}
+.yp-table tr.yp-us td:last-child{border-radius:0 16px 16px 0}
+.yp-src{margin-top:1rem;font-family:'Fragment Mono',monospace;font-size:var(--text-xs);color:var(--grey)}
+.yp-after-table{margin-top:1.5rem;max-width:44rem;color:#37373d}
+.yp-after-table a{color:var(--dark);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.25em}
+@media (max-width:820px){
+  .yp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .yp-table,.yp-table tbody,.yp-table tr,.yp-table th,.yp-table td{display:block;width:100%}
+  .yp-table tr{padding:1.1rem 0;border-bottom:1px solid var(--sand-line)}
+  .yp-table tr.yp-us{padding:1.1rem 1rem;margin-top:.75rem;background:var(--cream);border-radius:20px;border:0}
+  .yp-table th,.yp-table td{border:0;padding:.2rem 0;background:none!important;border-radius:0!important}
+  .yp-table tr.yp-us th{padding-left:0}
+  .yp-table tbody th{font-size:var(--text-base);margin-bottom:.35rem}
+  .yp-table td{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem}
+  .yp-table td::before{content:attr(data-label);font-family:'Fragment Mono',monospace;font-size:var(--text-xs);color:var(--gold-deep);padding-top:.15rem}
+  .yp-table td:last-child{white-space:normal}
+}
+
+/* 9. Как начать */
+.yp-steps{list-style:none;display:grid;gap:1rem}
+.yp-step{background:var(--sand);border-radius:20px;padding:1.4rem 1.3rem 1.5rem}
+.yp-step__n{font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+.yp-step h3{font-size:var(--text-base);margin:.4rem 0 .5rem}
+.yp-step p{color:#37373d;overflow-wrap:anywhere}
+.yp-step .yp-link{margin-top:.4rem;font-size:var(--text-sm)}
+@media (min-width:700px){.yp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.yp-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 10. Кому не подойдёт */
+.yp-notfor{list-style:none;display:grid;border-top:2px solid var(--dark)}
+.yp-notfor li{position:relative;padding:1.3rem 0 1.3rem 2.1rem;border-bottom:1px solid var(--sand-line)}
+.yp-notfor li::before{content:'✕';position:absolute;left:0;top:1.25rem;font-family:'Fragment Mono',monospace;color:var(--gold-deep)}
+.yp-notfor h3{font-size:var(--text-base);line-height:1.35;margin-bottom:.45rem}
+.yp-notfor p{color:#37373d}
+.yp-notfor .yp-link{font-size:var(--text-sm)}
+@media (min-width:800px){.yp-notfor{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2.5rem,6vw,6rem)}}
+
+/* 11. Вопросы */
+.yp-faq{max-width:52rem;border-top:2px solid var(--dark)}
+.yp-faq details{border-bottom:1px solid var(--sand-line)}
+.yp-faq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:1.25rem;padding:1.15rem 0;min-height:44px;cursor:pointer;list-style:none;font-family:'Unbounded',sans-serif;font-weight:700;font-size:var(--text-base);line-height:1.35;text-transform:uppercase}
+.yp-faq summary::-webkit-details-marker{display:none}
+.yp-faq summary::after{content:'↘';flex-shrink:0;font-family:'Fragment Mono',monospace;font-size:1.3em;line-height:1;color:var(--gold-deep);transition:transform .2s}
+.yp-faq details[open] summary::after{transform:rotate(-90deg)}
+.yp-faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.yp-faq details p{max-width:44rem;padding:0 0 1.3rem;color:#37373d}
+.yp-faq details p a{color:var(--dark);text-decoration-color:var(--gold);text-underline-offset:.2em}
+
+/* 12. Финал: единственный острый срез на странице */
+.yp-final h2{max-width:18ch}
+.yp-final ol{list-style:none;display:grid;gap:1rem;max-width:42rem;margin:1.75rem 0 2.25rem;counter-reset:f}
+.yp-final li{display:grid;grid-template-columns:2.5rem minmax(0,1fr);gap:1rem;align-items:baseline;color:rgba(245,240,230,.85);counter-increment:f}
+.yp-final li::before{content:counter(f);font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.6rem;line-height:1;color:var(--gold)}
+.yp-final__small{margin-top:1rem;font-family:'Fragment Mono',monospace;font-size:var(--text-xs);color:rgba(245,240,230,.62)}
+@media (max-width:640px){.yp-final .yp-cta{width:100%}}
+
+/* Липкая кнопка, только телефон */
+.yp-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;padding:.65rem 5% calc(.65rem + env(safe-area-inset-bottom));background:rgba(245,240,230,.96);border-top:1px solid var(--sand-line);backdrop-filter:blur(8px)}
+.yp-sticky .yp-cta{width:100%}
+.yp-sticky[hidden]{display:none!important}
+@media (min-width:800px){.yp-sticky{display:none!important}}
+
+.footer-nav{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.yp-cta,.yp-faq summary::after{transition:none}.yp-cta:hover{transform:none}}
+
+/* v3: короткая страница (20.11.2026) */
+.yp-pains--short .yp-pain{padding:1.3rem 1.4rem}
+.yp-pains--short .yp-pain h3{margin:0;max-width:22ch}
+@media (min-width:760px){.yp-pains--short{grid-template-columns:repeat(6,minmax(0,1fr))}.yp-pains--short .yp-pain{grid-column:span 2!important}.yp-pains--short .yp-pain:nth-child(4),.yp-pains--short .yp-pain:nth-child(5){grid-column:span 3!important}}
+.yp-sol{display:grid;gap:2.5rem}
+.yp-sol__shot{max-width:16rem;margin:0 auto}
+.yp-sol__shot figcaption{text-align:center}
+@media (min-width:960px){.yp-sol{grid-template-columns:minmax(0,1fr) 16rem;gap:clamp(2rem,4vw,4rem);align-items:start}.yp-sol__shot{margin:0;position:sticky;top:6rem}.yp-sol .yp-ep{grid-template-columns:4rem minmax(0,.9fr) minmax(0,1.2fr)}.yp-sol .yp-ep h3{grid-row:1}.yp-sol .yp-ep p{grid-column:3;grid-row:1}}
+.yp-final__text{max-width:40rem;margin:1.25rem 0 2rem;color:rgba(245,240,230,.85)}
+.yp-pains--short .yp-pain h3,.yp-pains--short .yp-pain:nth-child(n) h3{font-size:var(--text-lg)}
+
+/* v4: примеры шапок по нишам (03.12.2026) */
+.yp-bas{list-style:none;display:grid;gap:1rem}
+@media (min-width:760px){.yp-bas{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}}
+.yp-ba{background:var(--cream);border-radius:20px;padding:1.4rem 1.4rem 1.5rem;display:grid;gap:.8rem;align-content:start}
+.yp-ba__niche{font-family:'Fragment Mono',monospace;font-size:var(--text-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep)}
+.yp-ba__before,.yp-ba__after{display:grid;gap:.2rem}
+.yp-ba__before{color:var(--grey)}
+.yp-ba__after{font-weight:500;font-size:var(--text-lg);line-height:1.3;color:var(--dark);padding-top:.8rem;border-top:1px solid var(--sand-line)}
+.yp-ba span{font-family:'Fragment Mono',monospace;font-weight:400;font-size:var(--text-xs);letter-spacing:.06em;color:var(--grey)}
+.yp-vs{margin-top:2.5rem;max-width:44rem}
+.yp-vs h3{font-size:var(--text-lg);margin-bottom:.7rem}
+.yp-vs p{color:#37373d;margin-bottom:1.25rem}
+
+/* v5: «Обо мне» на светлом фоне */
+#obo-mne .yp-who p{color:#37373d}
+#obo-mne .yp-who p a{color:var(--dark)}
+#obo-mne .yp-stats{border-top-color:var(--sand-line)}
+#obo-mne .yp-stats strong{color:var(--dark)}
+#obo-mne .yp-stats li:nth-child(2) strong{color:var(--gold-deep)}
+#obo-mne .yp-stats span{color:var(--grey)}
+#obo-mne .yp-who .yp-link{color:var(--dark)}
