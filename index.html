@@ -1407,6 +1407,36 @@
   .txt-link:hover { color: var(--red-silk) }
 
   /* ─── v4: запрос → продукт ─── */
+
+  /* ─── Цепочка: бренд → контент → аудитория → продажи ─── */
+  .chain-intro { max-width: 62ch; line-height: 1.7; margin-bottom: var(--space-sm); color: var(--studio-grey) }
+  .chain-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: var(--space-md) 0; padding: 0; counter-reset: st }
+  .chain-steps li { counter-increment: st; display: flex; align-items: center; gap: 0.4rem }
+  .chain-steps li + li::before { content: '→'; color: var(--red-silk); font-weight: 700 }
+  .chain-steps a { display: inline-block; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: var(--text-sm); text-transform: uppercase; text-decoration: none; color: var(--concrete); border: 1.5px solid var(--concrete); padding: 0.45em 0.8em; min-height: 44px; display: inline-flex; align-items: center; transition: background .2s, color .2s }
+  .chain-steps a:hover, .chain-steps a:focus-visible { background: var(--concrete); color: var(--cream) }
+  .chain-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-md) }
+  @media (min-width: 960px) { .chain-grid { grid-template-columns: repeat(2, minmax(0,1fr)) } }
+  .chain-card { background: #fbf8f2; border: 1px solid rgba(26,26,26,0.12); padding: var(--space-md); min-width: 0; scroll-margin-top: 90px }
+  .chain-head { display: flex; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm) }
+  .chain-num { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: var(--text-number); line-height: 1; color: var(--red-silk); flex: none }
+  .chain-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: var(--text-xl); text-transform: uppercase; line-height: 1.15; overflow-wrap: anywhere }
+  .chain-title span { display: block; font-family: 'Outfit', system-ui, sans-serif; font-weight: 400; font-size: var(--text-base); text-transform: none; color: var(--studio-grey); margin-top: 0.3em }
+  .chain-compare { display: grid; grid-template-columns: minmax(0,1fr); gap: 1px; background: rgba(26,26,26,0.12); border: 1px solid rgba(26,26,26,0.12); margin-bottom: var(--space-sm) }
+  @media (min-width: 560px) { .chain-compare { grid-template-columns: repeat(2, minmax(0,1fr)) } }
+  .chain-compare > div { padding: var(--space-sm); line-height: 1.55; font-size: var(--text-sm) }
+  .chain-tv { background: var(--concrete); color: var(--cream) }
+  .chain-tv .chain-label { color: var(--ysl-gold) }
+  .chain-you { background: #fff }
+  .chain-label { font-family: 'Fragment Mono', monospace; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--red-silk); margin: var(--space-sm) 0 0.4rem }
+  .chain-compare .chain-label { margin-top: 0 }
+  .chain-do, .chain-proof { margin: 0; padding-left: 1.1em; line-height: 1.6; font-size: var(--text-sm) }
+  .chain-do li + li, .chain-proof li + li { margin-top: 0.35em }
+  .chain-get { font-size: var(--text-sm); line-height: 1.6; margin-top: var(--space-sm) }
+  .chain-proof li::marker { color: var(--red-silk) }
+  .chain-ways { margin-top: var(--space-lg); border-top: 2px solid var(--concrete); padding-top: var(--space-sm); max-width: 80ch }
+  .chain-ways ul { list-style: none; padding: 0; margin: 0 }
+  .chain-ways li { line-height: 1.65; padding: 0.6em 0; border-bottom: 1px solid rgba(26,26,26,0.12) }
   .request-intro { max-width: 60ch; color: rgba(245,240,230,0.8); line-height: 1.7; margin-bottom: var(--space-md) }
   .request-grid { display: grid; gap: var(--space-sm) }
   @media (min-width: 768px) { .request-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
@@ -1656,6 +1686,73 @@
         <p>Сейчас смотрю на&nbsp;блог эксперта так же, как&nbsp;на&nbsp;проект в&nbsp;эфире: что&nbsp;зритель понимает за&nbsp;5 секунд, где переключает и&nbsp;после чего покупает.</p>
         <a href="about.html" class="btn btn-outline">Подробнее обо мне</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-cream section-border-top" id="chain" style="border-top-color: rgba(26,26,26,0.1)">
+  <div class="container">
+    <div class="red-line reveal"></div>
+    <span class="section-label reveal">как мы&nbsp;работаем</span>
+    <h2 class="section-heading reveal">КАК МЫ&nbsp;СОБИРАЕМ БЛОГ, КОТОРЫЙ ПРОДАЁТ</h2>
+    <p class="chain-intro reveal">Блог приносит деньги, когда у&nbsp;вас&nbsp;есть четыре вещи. Вас&nbsp;запоминают. Вас&nbsp;досматривают. К&nbsp;вам&nbsp;приходят новые люди. И&nbsp;у&nbsp;них&nbsp;есть понятный путь к&nbsp;оплате.</p>
+    <p class="chain-intro reveal">Каждый из&nbsp;этих шагов мы&nbsp;собираем на&nbsp;приёмах телевидения. Там&nbsp;всё&nbsp;устроено вокруг одного вопроса: как&nbsp;сделать, чтобы зритель не&nbsp;переключил канал.</p>
+    <ol class="chain-steps reveal" aria-label="Четыре шага">
+      <li><a href="#chain-01">Личный бренд</a></li><li><a href="#chain-02">Контент</a></li><li><a href="#chain-03">Аудитория</a></li><li><a href="#chain-04">Продажи</a></li>
+    </ol>
+    <div class="chain-grid">
+      <article class="chain-card reveal" id="chain-01">
+        <div class="chain-head"><span class="chain-num">01</span><h3 class="chain-title">Личный бренд<span>за&nbsp;что&nbsp;вас&nbsp;запомнят</span></h3></div>
+        <div class="chain-compare">
+          <div class="chain-tv"><p class="chain-label">на&nbsp;ТВ</p><p>Героев реалити отбирают по&nbsp;«библии типажей», а&nbsp;не&nbsp;по&nbsp;штампу «из&nbsp;грязи в&nbsp;князи».</p></div>
+          <div class="chain-you"><p class="chain-label">у&nbsp;вас</p><p>Находим ваш&nbsp;типаж. Сильные черты, за&nbsp;которые вам&nbsp;платят, и&nbsp;человеческие, за&nbsp;которые вас&nbsp;любят.</p></div>
+        </div>
+        <p class="chain-label">что делаем</p>
+        <ul class="chain-do"><li>Смотрим на&nbsp;ваш&nbsp;блог глазами кастинг-директора: кем&nbsp;вы&nbsp;выглядите для&nbsp;зрителя в&nbsp;первые три&nbsp;секунды.</li><li>Собираем строку «кому и&nbsp;что&nbsp;вы&nbsp;даёте», шапку профиля и&nbsp;образ, который узнают с&nbsp;одного ролика.</li></ul>
+        <p class="chain-get"><b>Что получаете:</b> понятный образ, шапка и&nbsp;строка позиционирования.</p>
+        <p class="chain-label">результат клиента</p><ul class="chain-proof"><li><b>Careerum.</b> Эксперт пришёл без&nbsp;личного бренда, с&nbsp;15 тысячами подписчиков. Сейчас это&nbsp;208 тысяч в&nbsp;Instagram и&nbsp;книга «Работа по&nbsp;любви» в&nbsp;издательстве МИФ.</li></ul>
+      </article>
+      <article class="chain-card reveal" id="chain-02">
+        <div class="chain-head"><span class="chain-num">02</span><h3 class="chain-title">Контент<span>почему вас&nbsp;досматривают</span></h3></div>
+        <div class="chain-compare">
+          <div class="chain-tv"><p class="chain-label">на&nbsp;ТВ</p><p>У каждой серии своя история, но сквозная линия тянет зрителя до финала сезона.</p></div>
+          <div class="chain-you"><p class="chain-label">у&nbsp;вас</p><p>Контент становится сериалом. Каждый пост и&nbsp;каждая сторис&nbsp;— отдельная серия, а&nbsp;вместе они&nbsp;ведут к&nbsp;запуску.</p></div>
+        </div>
+        <p class="chain-label">что делаем</p>
+        <ul class="chain-do"><li>Придумываем сквозную линию и&nbsp;рубрики, расписываем контент-план по&nbsp;дням.</li><li>Пишем прогревы в&nbsp;сторис, Telegram и&nbsp;рассылках или&nbsp;берём производство контента на&nbsp;свою команду.</li></ul>
+        <p class="chain-get"><b>Что получаете:</b> контент-план, сценарии прогрева и&nbsp;готовые тексты.</p>
+        <p class="chain-label">результаты клиентов</p><ul class="chain-proof"><li><b>Vanda Wang, школа моды.</b> 39 сторис прогрева к&nbsp;курсу стилиста: лист ожидания вырос в&nbsp;три&nbsp;раза, больше 20% покупок пришло из&nbsp;него.</li><li><b>Созоник.</b> 46 сторис прогрева к&nbsp;вебинару: больше 20&nbsp;000 регистраций из&nbsp;Instagram.</li><li><b>Анна Булдакова, Telegram-канал «No&nbsp;flame no&nbsp;game».</b> Три&nbsp;месяца сопровождения: выросли вовлечённость и&nbsp;охваты, а&nbsp;на&nbsp;запуске выросли продажи. По&nbsp;словам Анны, работа подняла все&nbsp;главные показатели канала.</li></ul>
+      </article>
+      <article class="chain-card reveal" id="chain-03">
+        <div class="chain-head"><span class="chain-num">03</span><h3 class="chain-title">Аудитория<span>откуда берутся новые люди</span></h3></div>
+        <div class="chain-compare">
+          <div class="chain-tv"><p class="chain-label">на&nbsp;ТВ</p><p>Рейтинги держатся на юморе («Камеди» смотрят пятнадцать лет), а о премьере сообщают сразу в десятках каналов.</p></div>
+          <div class="chain-you"><p class="chain-label">у&nbsp;вас</p><p>Делаем ролики и&nbsp;рекламу, которые люди пересылают друг другу сами, и&nbsp;связываем площадки, чтобы подписчик перетекал из&nbsp;одной в&nbsp;другую.</p></div>
+        </div>
+        <p class="chain-label">что делаем</p>
+        <ul class="chain-do"><li>Придумываем Reels и&nbsp;мемы, которые расходятся без&nbsp;рекламного бюджета.</li><li>Связываем Instagram, Telegram и&nbsp;рассылку в&nbsp;один путь: человек увидел ролик и&nbsp;подписался там, где&nbsp;вы&nbsp;продаёте.</li></ul>
+        <p class="chain-get"><b>Что получаете:</b> план роликов и&nbsp;связка площадок.</p>
+        <p class="chain-label">набор аудитории для себя</p><ul class="chain-proof"><li><b>Мой&nbsp;Instagram <a href="https://www.instagram.com/juliana.loginova/" target="_blank" rel="noopener" class="txt-link">@juliana.loginova</a>:</b> 19,5 тысячи подписчиков. В&nbsp;комментариях к&nbsp;моим Reels зрители оставили 1&nbsp;177 вопросов продюсеру.</li></ul><p class="chain-label">набор аудитории для&nbsp;клиентов</p><ul class="chain-proof"><li><b>Careerum.</b> Аудитория выросла с&nbsp;15 тысяч до&nbsp;200 тысяч, база лидов&nbsp;— больше 200 тысяч, лучшая воронка на&nbsp;мемах дала ROI&nbsp;3823%.</li><li><b>Седа Каспарова, школа «Голос может».</b> 6&nbsp;000 регистраций на&nbsp;вебинар.</li></ul>
+      </article>
+      <article class="chain-card reveal" id="chain-04">
+        <div class="chain-head"><span class="chain-num">04</span><h3 class="chain-title">Продажи<span>как&nbsp;зритель становится клиентом</span></h3></div>
+        <div class="chain-compare">
+          <div class="chain-tv"><p class="chain-label">на&nbsp;ТВ</p><p>Реалити смотрят не отрываясь до финала, а за одним сезоном выходит следующий.</p></div>
+          <div class="chain-you"><p class="chain-label">у&nbsp;вас</p><p>Запуск идёт как&nbsp;реалити, за&nbsp;которым интересно следить, а&nbsp;продукты выстроены как&nbsp;сезоны сериала: после одного хочется следующий.</p></div>
+        </div>
+        <p class="chain-label">что делаем</p>
+        <ul class="chain-do"><li>Собираем продукт, цену и&nbsp;линейку «что&nbsp;купить следующим».</li><li>Строим путь от&nbsp;ролика до&nbsp;заявки: воронку, прогрев, вебинар или&nbsp;автопродажи.</li></ul>
+        <p class="chain-get"><b>Что получаете:</b> продукт с&nbsp;ценой, расчёт, календарь запуска и&nbsp;работающая воронка.</p>
+        <p class="chain-label">результаты клиентов</p><ul class="chain-proof"><li><b>Анна Бабич, психолог и&nbsp;писатель.</b> Больше 1&nbsp;000 заказов в&nbsp;первый день, с&nbsp;тех&nbsp;пор&nbsp;продажи идут каждый день без&nbsp;её&nbsp;участия.</li><li><b>Созоник.</b> 86 млн&nbsp;₽ заказов с&nbsp;вебинара.</li><li><b>Vanda Wang, школа моды.</b> Запуски на&nbsp;100 млн&nbsp;₽ за&nbsp;четыре года.</li><li><b>Careerum.</b> 27 запусков на&nbsp;350 млн&nbsp;₽.</li></ul>
+      </article>
+    </div>
+    <div class="chain-ways reveal">
+      <p class="chain-label">как со&nbsp;мной работать</p>
+      <ul>
+        <li><b>Сами.</b> «Я&nbsp;в&nbsp;прайме», 1&nbsp;490&nbsp;₽&nbsp;— игра в&nbsp;Telegram: за&nbsp;пять эпизодов вы&nbsp;собираете шапку, профиль и&nbsp;путь от&nbsp;ролика до&nbsp;заявки. <a href="#card-prime" class="txt-link">Подробнее&nbsp;↓</a></li>
+        <li><b>Со&nbsp;мной.</b> Консультация Check-up&nbsp;— смотрю все&nbsp;четыре шага и&nbsp;говорю, с&nbsp;какого начать. «Запуск на&nbsp;вынос», 100&nbsp;000&nbsp;₽&nbsp;— шаг&nbsp;«Продажи» целиком на&nbsp;бумаге. <a href="#card-consult" class="txt-link">Подробнее&nbsp;↓</a></li>
+        <li><b>С&nbsp;командой.</b> Сопровождение, 300&nbsp;000&nbsp;₽ за&nbsp;три&nbsp;месяца, агентство и&nbsp;продюсирование&nbsp;— все&nbsp;четыре шага сразу. <a href="#card-support" class="txt-link">Подробнее&nbsp;↓</a></li>
+      </ul>
     </div>
   </div>
 </section>
